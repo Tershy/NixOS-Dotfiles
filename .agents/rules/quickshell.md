@@ -1,6 +1,5 @@
 ---
-trigger: glob
-globs: "*.qml"
+trigger: model_decision
 description: "Quickshell 0.3.0 / QML conventions for this repo: structure, singletons, scaling, colors, hit areas, popups, IPC, persistent state."
 ---
 

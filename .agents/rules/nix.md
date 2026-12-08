@@ -1,6 +1,5 @@
 ---
-trigger: glob
-globs: "*.nix, flake.lock"
+trigger: model_decision
 description: "NixOS, Home Manager and flake conventions for this repo: module layout, specialArgs, the two rebuild pipelines, writable paths, nixpkgs renames."
 ---
 

@@ -37,6 +37,7 @@ Always `git add -A` first: flakes ignore untracked files, so an unstaged new fil
 4. **Look things up instead of guessing.** nixpkgs attributes: `nix search nixpkgs <name> 2>/dev/null`. nixpkgs renames happen (see the nix rule). If still unsure, say so.
 5. **Docs:** Quickshell → https://quickshell.org/docs/v0.3.0 only. Older docs and model memory have produced wrong property names here before. Hyprland → the 0.55.x Lua config.
 6. **Reference repos** (end-4/dots-hyprland, caelestia-dots/shell, Darkkal44/qylock): read them for patterns only; never copy code from them.
+7. **Domain rules:** before editing any `.qml` file, read `.agents/rules/quickshell.md`; before editing any `.nix` file, read `.agents/rules/nix.md`; for colours, wallpapers, matugen or Hyprland Lua, read `.agents/rules/theming.md`.
 
 ## Hard limits
 
