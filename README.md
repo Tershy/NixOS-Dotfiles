@@ -2,111 +2,104 @@
 
 Tershy's NixOS desktop environment, built from scratch with Hyprland + Quickshell.
 
-This is a **learning project**, which used to be only based on the quickshell part ([`Quickshell-rice-learn`](https://github.com/Tershy/Quickshell-rice-learn)). Since i've moved to NixOS from Arch (btw) i've decided to throw my whole system here.
+This is a **learning project**. It started as only the Quickshell part ([`Quickshell-rice-learn`](https://github.com/Tershy/Quickshell-rice-learn)); since moving from Arch (btw) to NixOS, the whole system lives here.
 
 ## Stack
 
-| Component     | Details |
-|---------------|---------|
-| OS            | NixOS 26.05, x86_64-linux, flake-based |
-| Compositor    | Hyprland 0.56.0, config in native Lua (`hyprland.lua`) |
-| Shell (bar/widgets) | Quickshell v0.3.0 (QML) |
-| Terminal      | kitty |
-| Editor        | nvim (Lazyvim) |
-| Shell (CLI)   | fish |
-| File manager  | yazi |
-| Theming       | matugen (dynamic, wallpaper-driven — see below) |
-| Fonts         | Rubik (UI), Maple Mono NF (terminal / glyphs) |
-| Hardware      | Dell Vostro 3580 — Intel UHD 620 (iGPU, active renderer) + AMD Radeon 520 (discrete, muxless PRIME) |
+| Component | Details |
+|---|---|
+| OS | NixOS 26.05, x86_64-linux, flake-based |
+| User config | Home Manager `release-26.05`, standalone |
+| Compositor | Hyprland 0.55.4, configured in native Lua |
+| Bar / widgets | Quickshell 0.3.0 (QML) |
+| Theming | matugen 4.0.0, dynamic and wallpaper-driven (see below) |
+| Terminal / shell | kitty, fish (tide prompt), tmux |
+| Files / editor | yazi, Neovim (LazyVim, not Nix-managed) |
+| Wallpaper | awww |
+| Login | SDDM (Wayland, `sddm-astronaut` theme, pixel_sakura), Bibata-Modern-Ice cursor |
+| Font | Maple Mono NF |
+| Hardware | Dell Vostro 3580: Intel UHD 620 (active renderer) + discrete AMD GPU (muxless PRIME) |
 
 ## Repository layout
+
 ```
 .
-├── configuration.nix # System-level config (NixOS)
+├── flake.nix / flake.lock      # inputs, nixosConfigurations.nixos, homeConfigurations."tershy"
+├── configuration.nix           # system entry point: imports only
 ├── hardware-configuration.nix
-├── flake.nix / flake.lock # Flake inputs, nixosConfigurations + homeConfigurations
-├── home.nix # Home Manager config (standalone, not NixOS-module-imported)
-├── modules/
-│ └── sddm.nix
-└── dotfiles/ # Source files for HM-managed configs (edit these, not ~/.config/*)
-├── hypr/
-│ ├── hyprland.lua
-│ └── modules/ # decorations, monitors, env, windowrules, input, autostart, misc, binds, layouts
-├── quickshell/ # Full Quickshell config tree (bar, app launcher, wallpaper state/picker, colors)
-├── matugen/
-│ ├── config.toml # Template map + per-app post_hooks
-│ └── templates/ # kitty.conf, quickshell-colors.json, hyprland-colors.lua, fish-colors.fish
-├── yazi/
-│ └── yazi.toml
-└── themes/ # Static theme references (superseded by matugen; kept for reference)
-├── japanese-navy.theme # fish
-└── japanese-navy.conf # kitty
+├── modules/                    # system features
+│   ├── boot.nix  desktop.nix  fonts.nix  gaming.nix  graphics.nix  hardware.nix
+│   ├── locale.nix  networking.nix  nix-settings.nix  packages.nix  sddm.nix
+│   └── services.nix  shell.nix  users.nix
+├── home.nix                    # Home Manager entry point: imports only
+├── home/                       # user features
+│   ├── cursor.nix  hyprland.nix  kitty.nix  matugen.nix  quickshell.nix
+│   └── shell.nix  tmux.nix  yazi.nix
+├── dotfiles/                   # sources linked into ~/.config by Home Manager
+│   ├── hypr/                   # hyprland.lua + modules/ (binds, decorations, input, …)
+│   ├── quickshell/             # shell.qml, config/Colors.qml, modules/{bar,popup,wallpaper,app_launcher}
+│   ├── matugen/                # config.toml + templates/
+│   ├── yazi/
+│   └── themes/                 # old static themes, kept for reference, not linked
+├── AGENTS.md, .agents/         # instructions, rules and skills for AI coding agents (Antigravity)
+└── TODO.md                     # open fixes and planned features
 ```
 
-## How this is applied
+## Applying changes
 
-There are **two independent rebuild pipelines** — NixOS system config and Home Manager are *not* merged (standalone HM setup, deliberately kept separate for now):
+System config and Home Manager are **two independent pipelines** (standalone HM, deliberately not merged):
 
-| Command       | Alias         | Applies |
-|---------------|---------------|---------|
-| `sudo nixos-rebuild switch --flake /etc/nixos#nixos` | `nixrebuild` | `configuration.nix` — system packages, drivers, services, hardware |
-| `home-manager switch -b backup --flake /etc/nixos#tershy` | `homerebuild` | `home.nix` — fish, kitty, hypr, yazi, quickshell, matugen |
+| Command | Alias | Applies |
+|---|---|---|
+| `sudo nixos-rebuild switch --flake /etc/nixos#nixos` | `nixrebuild` | `configuration.nix` + `modules/`: packages, drivers, services, hardware |
+| `home-manager switch -b backup --flake /etc/nixos#tershy` | `homerebuild` | `home.nix` + `home/` + `dotfiles/`: fish, kitty, tmux, hypr, quickshell, matugen, yazi |
 
-### Editing configs
+Nix flakes only see **git-tracked** files, so every new file must be `git add`-ed first (`dotadd` does `git add -A` in the repo).
 
-Files under `dotfiles/` are symlinked into `~/.config/*` by Home Manager (read-only at the destination).
+Other aliases: `nixconf`, `homeconf`, `dotconf`, `flakeconf` open the matching part of the repo in Neovim. `y` is yazi with cd-on-exit. `dev` opens a tmux session with Neovim on the left and the `agy` agent on the right.
 
-Handy aliases (defined in `home.nix`):
+Files under `dotfiles/` are linked into `~/.config/*` by Home Manager and are read-only there. Edit them in the repo.
 
-nixconf → nvim /etc/nixos/configuration.nix
-homeconf → nvim /etc/nixos/home.nix
-flakeconf → nvim /etc/nixos/flake.nix
-hypconf → nvim /etc/nixos/dotfiles/hypr/hyprland.lua
-dotconf → nvim /etc/nixos/dotfiles/
+## Quickshell
 
+The `shell.qml` entry point loads:
 
-### Flakes
+- **Bar:** workspaces, wallpaper button, clock, network, volume, battery, UI-scale button and popup, system tray, power menu (fullscreen overlay)
+- **App launcher**
+- **Wallpaper picker**
+- **Popup host:** a shared slide-in card system used by the built-in notification server and the low-battery warning
 
-Nix flakes only see **git-tracked** files. Any new file added under this repo must be `git add`-ed.
+IPC targets: `qs ipc call launcher toggle`, `qs ipc call WallpaperState togglePicker`.
 
-## Neovim
+The UI scale is set from the bar and persisted in Quickshell's state directory, so it survives restarts without a rebuild.
 
-Just using Lazyvim, no need to import it here, at least not yet
+## Dynamic theming (matugen)
 
-## Quickshell + matugen (dynamic theming)
-
-Picking a wallpaper from the in-app picker triggers `matugen` in the same action, which regenerates a small set of per-app template outputs from the wallpaper's dominant colors. Each app has its own reload mechanism, since none of them share a live-reload story.
-
-**Trigger:** `WallpaperState.qml`'s `setWallpaper()` runs two Quickshell `Process` calls back to back — `awww img <path>` to set the wallpaper, and `matugen image <path> -t scheme-vibrant --source-color-index 0` to regenerate colors. `--source-color-index 0` is required because matugen's interactive color-selection prompt has no TTY to talk to when run as a headless `Process`.
-
-**Config:** `dotfiles/matugen/config.toml` maps four templates to four output paths, each with its own `post_hook` (or none):
+Picking a wallpaper runs `awww img <path>` and `matugen image <path> -t scheme-vibrant --source-color-index 0`. `--source-color-index 0` is required because a headless `Process` has no TTY for matugen's interactive prompt.
 
 | App | Output | Reload mechanism |
 |---|---|---|
 | kitty | `~/.config/kitty/current-theme.conf` | `post_hook` loops live `/tmp/kitty-*` sockets via `kitty @ set-colors` |
-| Quickshell | `~/.config/quickshell/config/generated/colors.json` | None needed — `Colors.qml`'s `FileView` + `watchChanges` reloads live |
-| Hyprland | `~/.config/matugen/generated/hyprland-colors.lua` | `post_hook` runs `hyprctl reload`; the Lua config loads this file with `loadfile()` + `pcall`, not `require()` (`require()` can't reach paths outside `~/.config/hypr/`) |
-| fish | `~/.config/matugen/generated/fish-colors.fish` | No `post_hook` — sourced in `interactiveShellInit`, so only new shells pick it up |
+| Quickshell | `~/.config/quickshell/config/generated/colors.json` | `Colors.qml`'s `FileView` + `watchChanges` reloads live |
+| Hyprland | `~/.config/matugen/generated/hyprland-colors.lua` | `post_hook` runs `hyprctl reload`; loaded with `loadfile()` + `pcall` |
+| fish | `~/.config/matugen/generated/fish-colors.fish` | sourced in `interactiveShellInit`, so new shells only |
 
-**yazi is deliberately not templated** — it inherits its colors from kitty's ANSI palette instead. That palette (`color0`–`color15` in the kitty template) is intentionally hardcoded and never changes with the wallpaper; only the UI chrome (foreground/background/cursor/borders/tabs) is dynamic per-theme.
+**What's dynamic and what isn't.** yazi isn't templated; it inherits kitty's ANSI palette. That palette (`color0`–`color15`) is a fixed One Dark set, so terminal apps keep real red/green/yellow contrast on any wallpaper. Only the UI chrome follows the wallpaper.
 
-**Facade pattern:** `Colors.qml` and the fish/kitty/Hyprland templates all read from matugen's Material You token names (`primary`, `surface_container`, `on_background`, etc.) and re-expose them under each consumer's own naming scheme — e.g. Quickshell's `colors.json` maps `surface_container` → `barBg`/`surface0`, matching a Catppuccin-style naming convention so downstream QML components (like `WallpaperPicker.qml`) never reference Material You names directly.
+**Facade pattern.** `Colors.qml` re-exposes matugen's Material You tokens under Catppuccin-style names (`barBg`, `surface0`, `text`, `sky`, …), so components never reference Material You names directly.
 
-**Home Manager wiring:** `config.toml` and all four templates are declared via `xdg.configFile` in `home.nix` — this part is fully HM-managed and read-only at the destination, same as everything else under `dotfiles/`. The *outputs* (`current-theme.conf`, `colors.json`, `hyprland-colors.lua`, `fish-colors.fish`) are deliberately **not** HM-managed — they're written at runtime by matugen and must stay writable, since HM's symlinks are read-only and would break regeneration.
+**Managed vs. generated files.** The templates and `config.toml` are HM-managed and read-only. The generated outputs are deliberately not managed, since matugen has to rewrite them at runtime.
 
-**Wallpaper picker UI:** `WallpaperPicker.qml` is a working `PanelWindow` with a `GridView` of wallpaper thumbnails, dismissed via `HyprlandFocusGrab` on outside-click, and highlights the active wallpaper using `Colors.sky`. Backend (`WallpaperState.qml`) scans `~/Pictures/Wallpapers` on startup and on-demand via a `sh -c find` `Process`.
-
-## Reference repos (patterns studied)
+## Reference repos (patterns studied, not copied)
 
 - [end-4/dots-hyprland](https://github.com/end-4/dots-hyprland)
 - [caelestia-dots/shell](https://github.com/caelestia-dots/shell)
 - [Darkkal44/qylock](https://github.com/Darkkal44/qylock)
 
-## On the horizon
+## Roadmap
 
-- [ ] Commit `~/Pictures/Wallpapers` into the repo as real image files, symlinked via `config.lib.file.mkOutOfStoreSymlink` so new wallpapers can be dropped in without a rebuild
-- [ ] Migrate remaining `Pill`-based bar components to explicit `Rectangle` roots (same dead-hit-area bug fixed in `WallpaperButton.qml`)
-- [ ] Add a scheme-type selector (e.g. `scheme-vibrant` vs `scheme-tonal-spot`) to the wallpaper picker UI, instead of it being hardcoded in `WallpaperState.qml`
-- [ ] Install `qmlls` LSP for QML editing in Neovim (nixpkgs attribute TBD)
-- [ ] Clean up unused flake inputs (`nixpkgs-unstable`, `nixpkgs-wayland` — declared but not wired through `outputs`)
-- [ ] Consider merging `nixrebuild` + `homerebuild` into one command once the setup stabilizes
+See [`TODO.md`](TODO.md). Next up:
+
+- Quickshell polish and shared animations
+- A calendar popup on the clock
+- Later, dated events with notifications and a pomodoro timer
