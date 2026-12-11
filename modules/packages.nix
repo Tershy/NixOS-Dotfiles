@@ -48,6 +48,7 @@ in
 
     # Image manipulation
     imagemagick
+    realesrgan-ncnn-vulkan
 
     # Audio / Bluetooth
     pavucontrol
