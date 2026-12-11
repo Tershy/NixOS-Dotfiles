@@ -27,5 +27,5 @@ Agents: read this when starting a task; tick items off (with a one-line note) wh
 - [ ] Later: pomodoro timer
 - [ ] Wallpaper picker UI redesign, plus a scheme-type selector (`scheme-vibrant` / `scheme-tonal-spot`) instead of the hardcoded `-t`
 - [x] `~/Pictures/Wallpapers` via `mkOutOfStoreSymlink` to the repo checkout (home.file.source copies dotfiles/wallpapers/ to ~/Pictures/Wallpapers; find -L follows the symlink in WallpaperState.qml)
-- [ ] Consider merging `nixrebuild` + `homerebuild` into one command once the setup stabilises
+- [ ] Consider merging `nixrebuild` + `homerebuild` into one command — declined, keeping two separate pipelines is fine
 - [ ] Style `hyprlock` to match `sddm-astronaut-theme` (`pixel_sakura`)
