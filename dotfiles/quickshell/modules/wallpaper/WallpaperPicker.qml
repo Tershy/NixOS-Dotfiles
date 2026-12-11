@@ -155,7 +155,6 @@ PanelWindow {
                             fillMode: Image.PreserveAspectCrop
                             asynchronous: true
                             cache: false
-                            color: "transparent"
                         }
 
                         MouseArea {
