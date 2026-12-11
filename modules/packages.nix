@@ -46,6 +46,9 @@ in
     hyprshot
     satty
 
+    # Image manipulation
+    imagemagick
+
     # Audio / Bluetooth
     pavucontrol
     wiremix
