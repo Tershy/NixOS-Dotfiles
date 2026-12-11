@@ -2,6 +2,7 @@ pragma Singleton
 import QtQuick
 import Quickshell
 import Quickshell.Io
+import QtCore
 
 Singleton {
     id: root
@@ -9,7 +10,20 @@ Singleton {
     property string currentWallpaper: ""
     property var wallpapers: []
     property string scanError: ""
+    property string schemeType: "scheme-vibrant"
     property bool pickerVisible: false
+
+    // Persistent scheme type — survives restarts without homerebuild.
+    property var _settings: Settings {
+        category: "Wallpaper"
+        location: "file://" + Quickshell.statePath("wallpaper.ini")
+        property string schemeTypeSerialized: "scheme-vibrant"
+    }
+
+    Component.onCompleted: {
+        scanWallpapers();
+        schemeType = _settings.schemeTypeSerialized;
+    }
 
     function togglePicker() {
         if (pickerVisible) {
@@ -39,10 +53,17 @@ Singleton {
         setWallpaperProcess.running = true;
 
         matugenProcess.command = [
-            "matugen", "image", path, "-t", "scheme-vibrant", 
+            "matugen", "image", path, "-t", root.schemeType,
             "--source-color-index", "0"
         ];
         matugenProcess.running = true;
+    }
+
+    function setSchemeType(scheme) {
+        if (scheme === root.schemeType)
+            return;
+        root.schemeType = scheme;
+        _settings.schemeTypeSerialized = scheme;
     }
 
     function scanWallpapers() {
@@ -82,9 +103,5 @@ Singleton {
             else
                 root.scanError = "";
         }
-    }
-
-    Component.onCompleted: {
-        scanWallpapers();
     }
 }
