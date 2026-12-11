@@ -82,18 +82,14 @@ PanelWindow {
                         implicitWidth: Math.round(100 * Colors.scale)
                         implicitHeight: Math.round(26 * Colors.scale)
                         radius: Math.round(6 * Colors.scale)
-                        color: WallpaperState.schemeType === modelData
-                            ? Colors.primary
-                            : Colors.surface1
+                        color: (WallpaperState.schemeType === modelData ? Colors.primary : Colors.surface1) ?? Colors.surface1
                         border.color: Colors.overlay
                         border.width: 1
 
                         Text {
                             anchors.centerIn: parent
                             text: modelData.replace("scheme-", "")
-                            color: WallpaperState.schemeType === modelData
-                                ? Colors.base
-                                : Colors.text
+                            color: (WallpaperState.schemeType === modelData ? Colors.base : Colors.text) ?? Colors.text
                             font.pixelSize: Math.round(10 * Colors.scale)
                             font.family: "Maple Mono NF"
                             font.weight: 500
