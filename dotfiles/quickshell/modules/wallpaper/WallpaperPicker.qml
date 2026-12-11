@@ -61,9 +61,10 @@ PanelWindow {
                 }
             }
 
-            // ── Scheme selector (dropdown) ──────────────────────
+            // ── Scheme selector ─────────────────────────────────
             RowLayout {
                 Layout.fillWidth: true
+                spacing: Math.round(8 * Colors.scale)
 
                 Text {
                     text: "Scheme:"
@@ -73,51 +74,42 @@ PanelWindow {
                     Layout.alignment: Qt.AlignLeft
                 }
 
-                Item {
-                    Layout.fillWidth: true
-                    Layout.alignment: Qt.AlignHCenter
-                    width: Math.round(160 * Colors.scale)
+                Repeater {
+                    model: ["scheme-vibrant", "scheme-tonal-spot"]
 
-                    RowLayout {
-                        anchors.fill: parent
-                        spacing: Math.round(4 * Colors.scale)
+                    Rectangle {
+                        required property string modelData
 
-                        Repeater {
-                            model: ["scheme-vibrant", "scheme-tonal-spot"]
+                        implicitWidth: Math.round(110 * Colors.scale)
+                        implicitHeight: Math.round(26 * Colors.scale)
+                        radius: Math.round(6 * Colors.scale)
+                        color: WallpaperState.schemeType === modelData
+                            ? Colors.primary
+                            : Colors.surface1
+                        border.color: Colors.overlay
+                        border.width: 1
 
-                            Rectangle {
-                                required property string modelData
+                        Text {
+                            anchors.centerIn: parent
+                            text: modelData.replace("scheme-", "")
+                            color: WallpaperState.schemeType === modelData
+                                ? Colors.base
+                                : Colors.text
+                            font.pixelSize: Math.round(10 * Colors.scale)
+                            font.family: "Maple Mono NF"
+                            font.weight: 500
+                        }
 
-                                implicitWidth: Math.round(70 * Colors.scale)
-                                implicitHeight: Math.round(26 * Colors.scale)
-                                radius: Math.round(6 * Colors.scale)
-                                color: WallpaperState.schemeType === modelData
-                                    ? Colors.primary
-                                    : Colors.surface1
-                                border.color: Colors.overlay
-                                border.width: 1
-
-                                Text {
-                                    anchors.centerIn: parent
-                                    text: modelData.replace("scheme-", "")
-                                    color: WallpaperState.schemeType === modelData
-                                        ? Colors.base
-                                        : Colors.text
-                                    font.pixelSize: Math.round(10 * Colors.scale)
-                                    font.family: "Maple Mono NF"
-                                    font.weight: 500
-                                }
-
-                                MouseArea {
-                                    anchors.fill: parent
-                                    hoverEnabled: true
-                                    cursorShape: Qt.PointingHandCursor
-                                    onClicked: WallpaperState.setSchemeType(modelData)
-                                }
-                            }
+                        MouseArea {
+                            anchors.fill: parent
+                            hoverEnabled: true
+                            cursorShape: Qt.PointingHandCursor
+                            onClicked: WallpaperState.setSchemeType(modelData)
                         }
                     }
                 }
+
+                Item { Layout.fillWidth: true }
             }
 
             // ── Wallpaper grid ──────────────────────────────────
@@ -133,16 +125,19 @@ PanelWindow {
                 model: WallpaperState.wallpapers
 
                 delegate: Item {
+                    id: delegateRoot
                     width: grid.cellWidth
                     height: grid.cellHeight
 
-                    // Hover scale
-                    property real hoverScale: 1
+                    // Hover scale on the tile only
+                    property real tileScale: 1
 
                     Rectangle {
                         id: tile
-                        anchors.fill: parent
-                        anchors.margins: Math.round(6 * Colors.scale)
+                        scale: delegateRoot.tileScale
+                        anchors.centerIn: parent
+                        width: Math.round(138 * Colors.scale)
+                        height: Math.round(98 * Colors.scale)
                         radius: Math.round(8 * Colors.scale)
                         color: Colors.surface1
                         border.color: WallpaperState.currentWallpaper === modelData ? Colors.sky : "transparent"
@@ -160,25 +155,15 @@ PanelWindow {
                             fillMode: Image.PreserveAspectCrop
                             asynchronous: true
                             cache: false
-                        }
-
-                        // Selected indicator overlay
-                        Rectangle {
-                            visible: WallpaperState.currentWallpaper === modelData
-                            anchors.fill: parent
-                            anchors.margins: Math.round(6 * Colors.scale)
-                            radius: Math.round(8 * Colors.scale)
-                            border.color: Colors.sky
-                            border.width: 2
+                            color: "transparent"
                         }
 
                         MouseArea {
-                            id: tileMouse
                             anchors.fill: parent
                             hoverEnabled: true
                             cursorShape: Qt.PointingHandCursor
-                            onEntered: hoverScaleAnim.start()
-                            onExited: hoverScaleBackAnim.start()
+                            onEntered: hoverScale.start()
+                            onExited: hoverScaleBack.start()
                             onClicked: {
                                 WallpaperState.setWallpaper(modelData);
                                 WallpaperState.hidePicker();
@@ -186,20 +171,20 @@ PanelWindow {
                         }
 
                         SequentialAnimation {
-                            id: hoverScaleAnim
+                            id: hoverScale
                             NumberAnimation {
                                 target: tile
-                                property: "scale"
+                                property: "tileScale"
                                 to: 1.05
                                 duration: Motion.fast
                                 easing.type: Motion.easeOut
                             }
                         }
                         SequentialAnimation {
-                            id: hoverScaleBackAnim
+                            id: hoverScaleBack
                             NumberAnimation {
                                 target: tile
-                                property: "scale"
+                                property: "tileScale"
                                 to: 1
                                 duration: Motion.fast
                                 easing.type: Motion.easeOut
