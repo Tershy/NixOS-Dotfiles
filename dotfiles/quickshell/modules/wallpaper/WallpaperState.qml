@@ -8,6 +8,7 @@ Singleton {
 
     property string currentWallpaper: ""
     property var wallpapers: []
+    property string scanError: ""
     property bool pickerVisible: false
 
     function togglePicker() {
@@ -68,9 +69,18 @@ Singleton {
                 }
             }
         }
-        onExited: {
+        stderr: SplitParser {
+            onRead: data => {
+                root.scanError = data.trim();
+            }
+        }
+        onExited: (exitCode, exitStatus) => {
             root.wallpapers.sort();
             root.wallpapersChanged();
+            if (exitCode !== 0)
+                root.scanError = "Failed to scan wallpapers (exit code " + exitCode + ")";
+            else
+                root.scanError = "";
         }
     }
 

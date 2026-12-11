@@ -92,6 +92,30 @@ PanelWindow {
                     }
                 }
             }
+
+            // Empty state
+            Text {
+                visible: WallpaperState.wallpapers.length === 0 && WallpaperState.scanError === ""
+                Layout.alignment: Qt.AlignHCenter
+                Layout.fillWidth: true
+                text: "No wallpapers found\nDrop images into ~/Pictures/Wallpapers"
+                color: Colors.subtext0
+                font.pixelSize: Math.round(13 * Colors.scale)
+                font.family: "Maple Mono NF"
+                horizontalAlignment: Text.AlignHCenter
+            }
+
+            // Scan error state
+            Text {
+                visible: WallpaperState.scanError !== ""
+                Layout.alignment: Qt.AlignHCenter
+                Layout.fillWidth: true
+                text: "Scan error:\n" + WallpaperState.scanError
+                color: Colors.red
+                font.pixelSize: Math.round(13 * Colors.scale)
+                font.family: "Maple Mono NF"
+                horizontalAlignment: Text.AlignHCenter
+            }
         }
     }
 }

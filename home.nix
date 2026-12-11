@@ -10,6 +10,7 @@
     ./home/quickshell.nix
     ./home/matugen.nix
     ./home/tmux.nix
+    ./home/wallpapers.nix
     ./home/yazi.nix
   ];
 
