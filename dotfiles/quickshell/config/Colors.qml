@@ -41,7 +41,16 @@ Singleton {
 
     // Recomputes automatically whenever colorsFile.text() changes
     // (i.e. on every reload() triggered by watchChanges).
-    readonly property var _data: JSON.parse(colorsFile.text())
+    // Guard against missing/invalid colors.json on first boot before matugen has run.
+    readonly property var _data: (function () {
+        try {
+            var parsed = JSON.parse(colorsFile.text());
+            return parsed && typeof parsed === "object" ? parsed : {};
+        } catch (e) {
+            console.warn("[Colors] failed to parse colors.json:", e);
+            return {};
+        }
+    })()
 
     // --- Backgrounds ---------------------------------------------------
     readonly property color crust: _data.crust ?? "#06101A"

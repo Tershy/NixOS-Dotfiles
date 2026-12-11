@@ -135,8 +135,8 @@ PanelWindow {
 
     // --- Low battery ---------------------------------------------------------
     readonly property var bat: UPower.displayDevice
-    readonly property int level: Math.round(bat.percentage * 100)
-    readonly property bool discharging: bat.state === UPowerDeviceState.Discharging
+    readonly property int level: bat ? Math.round(bat.percentage * 100) : 0
+    readonly property bool discharging: bat && bat.state === UPowerDeviceState.Discharging
 
     property int _stage: 0      // 0 = fine, 1 = warning shown, 2 = critical shown
     property int _batUid: -1

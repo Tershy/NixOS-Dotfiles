@@ -10,8 +10,8 @@ RowLayout {
     spacing: Math.round(6 * Colors.scale)
 
     property var battery: UPower.displayDevice
-    property bool charging: battery.state === UPowerDeviceState.Charging
-    readonly property int level: Math.round(battery.percentage * 100)
+    property bool charging: battery && battery.state === UPowerDeviceState.Charging
+    readonly property int level: battery ? Math.round(battery.percentage * 100) : 0
 
     readonly property string icon: {
         if (charging)

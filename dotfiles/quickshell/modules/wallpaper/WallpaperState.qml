@@ -50,28 +50,10 @@ Singleton {
 
     Process {
         id: setWallpaperProcess
-        stdout: SplitParser {
-            onRead: data => console.log("[awww stdout]", data)
-        }
-        stderr: SplitParser {
-            onRead: data => console.log("[awww stderr]", data)
-        }
-        onExited: (exitCode, exitStatus) => {
-            console.log("[awww] exited with code", exitCode)
-        }
     }
 
     Process {
         id: matugenProcess
-        stdout: SplitParser {
-            onRead: data => console.log("[matugen stdout]", data)
-        }
-        stderr: SplitParser {
-            onRead: data => console.log("[matugen stderr]", data)
-        }
-        onExited: (exitCode, exitStatus) => {
-            console.log("[matugen] exited with code", exitCode)
-        }
     }
 
     Process {
