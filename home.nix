@@ -11,6 +11,7 @@
     ./home/wallpapers.nix
     ./home/matugen.nix
     ./home/tmux.nix
+    ./home/opencode.nix
     ./home/yazi.nix
   ];
 

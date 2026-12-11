@@ -24,3 +24,8 @@ post_hook = "hyprctl reload"
 input_path = "~/.config/matugen/templates/fish-colors.fish"
 output_path = "~/.config/matugen/generated/fish-colors.fish"
 # No post_hook — by design, only new shells pick this up (see Stage 2 plan).
+
+[templates.opencode]
+input_path = "~/.config/matugen/templates/opencode-theme.json"
+output_path = "~/.config/opencode/themes/wallpaper.json"
+# No post_hook — OpenCode reads the theme on startup; restart to pick up changes.
