@@ -59,7 +59,7 @@ Singleton {
 
     Process {
         id: scanProcess
-        command: ["sh", "-c", "find ~/Pictures/Wallpapers -maxdepth 1 -type f \\( -iname '*.jpg' -o -iname '*.png' -o -iname '*.webp' \\)"]
+        command: ["sh", "-c", "find -L ~/Pictures/Wallpapers -maxdepth 1 -type f \\( -iname '*.jpg' -o -iname '*.png' -o -iname '*.webp' \\)"]
         stdout: SplitParser {
             onRead: data => {
                 let trimmed = data.trim();
