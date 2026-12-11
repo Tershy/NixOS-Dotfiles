@@ -34,6 +34,9 @@ in
     quickshell
     libnotify
     awww.packages.${hostSystem}.awww
+    hyprlauncher
+    hyprlock
+    brightnessctl
 
     # Theming
     matugen
@@ -51,6 +54,7 @@ in
     # Media / music
     spotify
     spotatui.packages.${hostSystem}.default
+    playerctl
 
     # Apps
     zen-browser.packages.${hostSystem}.default
@@ -73,7 +77,6 @@ in
     winetricks
 
     # IDEs
-    qtcreator
-    jetbrains.clion
+    vscodium
   ];
 }

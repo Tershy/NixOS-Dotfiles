@@ -52,15 +52,15 @@ Item {
             target: root
             property: "collapse"
             to: 1
-            duration: 140
-            easing.type: Easing.OutCubic
+            duration: Motion.collapse
+            easing.type: Motion.easeOut
         }
         NumberAnimation {
             target: root
             property: "slide"
             to: 0
-            duration: 380
-            easing.type: Easing.OutCubic
+            duration: Motion.enter
+            easing.type: Motion.easeOut
         }
         ScriptAction {
             script: if (root.timeout > 0) progressAnim.start()
@@ -73,15 +73,15 @@ Item {
             target: root
             property: "slide"
             to: 1
-            duration: 260
-            easing.type: Easing.InCubic
+            duration: Motion.exit
+            easing.type: Motion.easeIn
         }
         NumberAnimation {
             target: root
             property: "collapse"
             to: 0
-            duration: 160
-            easing.type: Easing.OutCubic
+            duration: Motion.collapse
+            easing.type: Motion.easeOut
         }
         ScriptAction {
             script: root.finished(root._reason)
@@ -185,12 +185,12 @@ Item {
             anchors {
                 left: parent.left
                 bottom: parent.bottom
-                leftMargin: 14
-                bottomMargin: 6
+                leftMargin: Math.round(14 * Colors.scale)
+                bottomMargin: Math.round(6 * Colors.scale)
             }
-            height: 3
-            radius: 1.5
-            width: (parent.width - 28) * root.progress
+            height: Math.max(2, Math.round(3 * Colors.scale))
+            radius: height / 2
+            width: (parent.width - Math.round(28 * Colors.scale)) * root.progress
             color: Qt.alpha(root.accent, 0.8)
         }
     }

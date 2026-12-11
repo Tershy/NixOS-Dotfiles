@@ -7,7 +7,7 @@ import qs.config
 PanelWindow {
     id: pickerWindow
 
-    visible: WallpaperState.pickerVisible
+    visible: WallpaperState.pickerVisible || card.opacity > 0
     
     // Wayland automatically centers surfaces without explicit layout anchors when width/height are provided
     implicitWidth: Math.round(640 * Colors.scale)
@@ -21,11 +21,20 @@ PanelWindow {
     }
 
     Rectangle {
+        id: card
         anchors.fill: parent
         color: Colors.surface0
         radius: Math.round(12 * Colors.scale)
         border.color: Colors.overlay
         border.width: 1
+        opacity: WallpaperState.pickerVisible ? 1 : 0
+
+        Behavior on opacity {
+            NumberAnimation {
+                duration: Motion.normal
+                easing.type: Motion.easeOut
+            }
+        }
 
         ColumnLayout {
             anchors.fill: parent

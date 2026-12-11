@@ -5,7 +5,8 @@
 -- Refer to https://wiki.hypr.land/Configuring/Basics/Variables/
 
 local colors = { active_border = "#39A2CA", inactive_border = "#345779" }
-local chunk, err = loadfile("/home/tershy/.config/matugen/generated/hyprland-colors.lua")
+local home = os.getenv("HOME") or ""
+local chunk, err = loadfile(home .. "/.config/matugen/generated/hyprland-colors.lua")
 if chunk then
     local ok, result = pcall(chunk)
     if ok and result then

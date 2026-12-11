@@ -29,7 +29,7 @@ PanelWindow {
 
     Timer {
         id: hideTimer
-        interval: 500 // musi odpowiadać czasowi animacji transform.y niżej
+        interval: Motion.slow // musi odpowiadać czasowi animacji transform.y niżej
         onTriggered: root.visible = false
     }
 
@@ -138,8 +138,8 @@ PanelWindow {
 
         Behavior on height {
             NumberAnimation {
-                duration: 500
-                easing.type: Easing.OutCubic
+                duration: Motion.slow
+                easing.type: Motion.easeOut
             }
         }
 
@@ -147,8 +147,8 @@ PanelWindow {
             y: AppLauncherState.launcherVisible ? 0 : root.panelH + Math.round(6 * Colors.scale)
             Behavior on y {
                 NumberAnimation {
-                    duration: 500
-                    easing.type: Easing.OutCubic
+                    duration: Motion.slow
+                    easing.type: Motion.easeOut
                 }
             }
         }
@@ -202,7 +202,7 @@ PanelWindow {
                     opacity: searchInput.activeFocus ? 0.55 : 0
                     Behavior on opacity {
                         NumberAnimation {
-                            duration: 150
+                            duration: Motion.collapse
                         }
                     }
                 }

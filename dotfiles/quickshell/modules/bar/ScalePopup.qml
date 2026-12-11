@@ -12,7 +12,7 @@ PanelWindow {
 
     property bool shown: false
 
-    visible: shown
+    visible: shown || card.opacity > 0
 
     anchors {
         top: true
@@ -37,11 +37,20 @@ PanelWindow {
     }
 
     Rectangle {
+        id: card
         anchors.fill: parent
         color: Colors.surface0
         radius: Math.round(12 * Colors.scale)
         border.color: Colors.overlay
         border.width: 1
+        opacity: root.shown ? 1 : 0
+
+        Behavior on opacity {
+            NumberAnimation {
+                duration: Motion.normal
+                easing.type: Motion.easeOut
+            }
+        }
 
         ColumnLayout {
             anchors.fill: parent
@@ -69,7 +78,7 @@ PanelWindow {
                     implicitHeight: Math.round(24 * Colors.scale)
                     radius: Math.round(6 * Colors.scale)
                     color: minusArea.containsMouse ? Colors.overlay : Colors.surface1
-                    Behavior on color { ColorAnimation { duration: 100 } }
+                    Behavior on color { ColorAnimation { duration: Motion.fast } }
 
                     Text {
                         anchors.centerIn: parent
@@ -104,7 +113,7 @@ PanelWindow {
                     implicitHeight: Math.round(24 * Colors.scale)
                     radius: Math.round(6 * Colors.scale)
                     color: plusArea.containsMouse ? Colors.overlay : Colors.surface1
-                    Behavior on color { ColorAnimation { duration: 100 } }
+                    Behavior on color { ColorAnimation { duration: Motion.fast } }
 
                     Text {
                         anchors.centerIn: parent
@@ -141,7 +150,7 @@ PanelWindow {
                         color: active
                             ? Colors.sky
                             : (presetArea.containsMouse ? Colors.overlay : Colors.surface1)
-                        Behavior on color { ColorAnimation { duration: 100 } }
+                        Behavior on color { ColorAnimation { duration: Motion.fast } }
 
                         Text {
                             anchors.centerIn: parent

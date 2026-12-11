@@ -26,7 +26,7 @@ PanelWindow {
     }
     // Fixed size so the Wayland surface isn't resized every animation frame;
     // the mask below makes everything outside the cards click-through.
-    implicitWidth: Math.round(372 * Colors.scale)
+    implicitWidth: Math.round(384 * Colors.scale)
     implicitHeight: Math.round(640 * Colors.scale)
     exclusionMode: ExclusionMode.Ignore
     color: "transparent"
@@ -197,16 +197,16 @@ PanelWindow {
         anchors {
             top: parent.top
             right: parent.right
-            rightMargin: 12
+            rightMargin: Math.round(12 * Colors.scale)
         }
-        width: 360
-        spacing: 10
+        width: Math.round(360 * Colors.scale)
+        spacing: Math.round(10 * Colors.scale)
 
         move: Transition {
             NumberAnimation {
                 properties: "y"
-                duration: 200
-                easing.type: Easing.OutCubic
+                duration: Motion.normal
+                easing.type: Motion.easeOut
             }
         }
 

@@ -34,10 +34,18 @@ PanelWindow {
         }
         //CENTER 
 
-        Pill {
-          id: clockPill
-          anchors.centerIn: parent
-          Clock {}
+        Rectangle {
+            id: clockPill
+            anchors.centerIn: parent
+            implicitWidth: clockText.implicitWidth + Math.round(20 * Colors.scale)
+            implicitHeight: clockText.implicitHeight + Math.round(8 * Colors.scale)
+            radius: implicitHeight / 2
+            color: Colors.surface0
+
+            Clock {
+                id: clockText
+                anchors.centerIn: parent
+            }
         }
 
         //RIGHT SIDE
@@ -54,13 +62,24 @@ PanelWindow {
             }
             SystemTray {}
 
-            Pill {
-              id: powerPill
+            Rectangle {
+                id: powerPill
+                implicitWidth: powerButton.implicitWidth + Math.round(20 * Colors.scale)
+                implicitHeight: powerButton.implicitHeight + Math.round(8 * Colors.scale)
+                radius: implicitHeight / 2
+                color: Colors.surface0
 
-              PowerMenuButton {
-                id: powerButton
-                onClicked: powerMenu.shown = !powerMenu.shown
-              }
+                MouseArea {
+                    anchors.fill: parent
+                    cursorShape: Qt.PointingHandCursor
+                    onClicked: powerMenu.shown = !powerMenu.shown
+                }
+
+                PowerMenuButton {
+                    id: powerButton
+                    anchors.centerIn: parent
+                    onClicked: powerMenu.shown = !powerMenu.shown
+                }
             }
 
 

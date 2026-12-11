@@ -2,10 +2,8 @@
   description = "Tershy's NixOS config";
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
-    nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
     fetch.url = "github:areofyl/fetch";
     awww.url = "git+https://codeberg.org/LGFae/awww";
-    nixpkgs-wayland.url = "github:nix-community/nixpkgs-wayland";
 
     wlctl = {
       url = "github:aashish-thapa/wlctl";

@@ -49,8 +49,8 @@ PanelWindow {
 
         Behavior on opacity {
             NumberAnimation {
-                duration: 200
-                easing.type: Easing.OutCubic
+                duration: Motion.normal
+                easing.type: Motion.easeOut
             }
         }
 
@@ -75,7 +75,7 @@ PanelWindow {
             Repeater {
                 model: [
                     { icon: "󰌾", label: "Lock",     cmd: ["hyprlock"],                                              danger: false },
-                    { icon: "󰍃", label: "Logout",   cmd: ["/home/tershy/.local/share/quickshell-lockscreen/lock.sh"], danger: false },
+                    { icon: "󰍃", label: "Logout",   cmd: ["sh", "-c", "uwsm stop || hyprctl dispatch exit"],         danger: false },
                     { icon: "󰜉", label: "Reboot",   cmd: ["systemctl", "reboot"],                                   danger: false },
                     { icon: "󰐥", label: "Shutdown", cmd: ["systemctl", "poweroff"],                                 danger: true  }
                 ]
@@ -92,7 +92,7 @@ PanelWindow {
                         : Qt.alpha(Colors.text, 0.08)
 
                     Behavior on color {
-                        ColorAnimation { duration: 120 }
+                        ColorAnimation { duration: Motion.fast }
                     }
 
                     ColumnLayout {
