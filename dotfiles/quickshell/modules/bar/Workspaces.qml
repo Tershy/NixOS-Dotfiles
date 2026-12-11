@@ -56,6 +56,8 @@ Row {
                 radius: Math.round(6 * Colors.scale)
 
                 color: isActive ? Colors.overlay : Colors.surface0
+                border.width: Math.max(1, Math.round(1 * Colors.scale))
+                border.color: isActive ? Qt.alpha(Colors.sky, 0.5) : Qt.alpha(Colors.overlay, 0.3)
 
                 Behavior on color {
                     ColorAnimation {

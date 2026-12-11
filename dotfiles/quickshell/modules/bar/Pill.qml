@@ -17,6 +17,8 @@ Rectangle {
 
     radius: implicitHeight / 2
     color: Colors.surface0
+    border.width: Math.max(1, Math.round(1 * Colors.scale))
+    border.color: Qt.alpha(Colors.overlay, 0.45)
 
     Row {
         id: contentRow
