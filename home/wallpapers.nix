@@ -4,5 +4,5 @@
   # Symlink ~/Pictures/Wallpapers to the repo's dotfiles/wallpapers checkout
   # so wallpapers live in the repo (no re-downloads) and the Quickshell
   # wallpaper picker can scan them directly.
-  home.file."Pictures/Wallpapers".target = "${../dotfiles/wallpapers}";
+  home.file."Pictures/Wallpapers".source = ../dotfiles/wallpapers;
 }
