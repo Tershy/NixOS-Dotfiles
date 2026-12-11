@@ -53,7 +53,7 @@ PanelWindow {
 
                 Text {
                     visible: WallpaperState.currentWallpaper !== ""
-                    text: WallpaperState.currentWallpaper.split("/").pop()
+                    text: "Current: " + WallpaperState.currentWallpaper.split("/").pop()
                     color: Colors.subtext0
                     font.pixelSize: Math.round(11 * Colors.scale)
                     font.family: "Maple Mono NF"
@@ -64,7 +64,6 @@ PanelWindow {
             // ── Scheme selector ─────────────────────────────────
             RowLayout {
                 Layout.fillWidth: true
-                spacing: Math.round(8 * Colors.scale)
 
                 Text {
                     text: "Scheme:"
@@ -80,7 +79,7 @@ PanelWindow {
                     Rectangle {
                         required property string modelData
 
-                        implicitWidth: Math.round(110 * Colors.scale)
+                        implicitWidth: Math.round(100 * Colors.scale)
                         implicitHeight: Math.round(26 * Colors.scale)
                         radius: Math.round(6 * Colors.scale)
                         color: WallpaperState.schemeType === modelData
@@ -112,6 +111,37 @@ PanelWindow {
                 Item { Layout.fillWidth: true }
             }
 
+            // ── Preview of selected wallpaper ───────────────────
+            Rectangle {
+                id: preview
+                Layout.fillWidth: true
+                Layout.preferredHeight: Math.round(150 * Colors.scale)
+                radius: Math.round(8 * Colors.scale)
+                color: Colors.surface1
+                border.color: Colors.overlay
+                border.width: 1
+                clip: true
+
+                Image {
+                    id: previewImage
+                    anchors.fill: parent
+                    source: WallpaperState.currentWallpaper !== ""
+                        ? "file://" + WallpaperState.currentWallpaper
+                        : ""
+                    fillMode: Image.PreserveAspectCrop
+                    asynchronous: true
+                }
+
+                Text {
+                    visible: WallpaperState.currentWallpaper === ""
+                    anchors.centerIn: parent
+                    text: "No wallpaper selected"
+                    color: Colors.subtext1
+                    font.pixelSize: Math.round(12 * Colors.scale)
+                    font.family: "Maple Mono NF"
+                }
+            }
+
             // ── Wallpaper grid ──────────────────────────────────
             GridView {
                 id: grid
@@ -119,36 +149,28 @@ PanelWindow {
                 Layout.fillHeight: true
                 clip: true
 
-                cellWidth: Math.round(150 * Colors.scale)
+                // Calculate columns so no empty space on right
+                property int columns: Math.max(1, Math.floor(width / Math.round(150 * Colors.scale)))
+                cellWidth: width / columns
                 cellHeight: Math.round(110 * Colors.scale)
 
                 model: WallpaperState.wallpapers
 
                 delegate: Item {
-                    id: delegateRoot
                     width: grid.cellWidth
                     height: grid.cellHeight
 
-                    // Hover scale on the tile only
-                    property real tileScale: 1
-
                     Rectangle {
                         id: tile
-                        scale: delegateRoot.tileScale
-                        anchors.centerIn: parent
-                        width: Math.round(138 * Colors.scale)
-                        height: Math.round(98 * Colors.scale)
+                        anchors.horizontalCenter: parent.horizontalCenter
+                        width: Math.round(140 * Colors.scale)
+                        height: Math.round(100 * Colors.scale)
                         radius: Math.round(8 * Colors.scale)
                         color: Colors.surface1
                         border.color: WallpaperState.currentWallpaper === modelData ? Colors.sky : "transparent"
                         border.width: WallpaperState.currentWallpaper === modelData ? 2 : 1
 
-                        Behavior on border.color {
-                            ColorAnimation { duration: Motion.fast }
-                        }
-
                         Image {
-                            id: wallpaperImage
                             anchors.fill: parent
                             anchors.margins: Math.round(2 * Colors.scale)
                             source: "file://" + modelData
@@ -161,32 +183,9 @@ PanelWindow {
                             anchors.fill: parent
                             hoverEnabled: true
                             cursorShape: Qt.PointingHandCursor
-                            onEntered: hoverScale.start()
-                            onExited: hoverScaleBack.start()
                             onClicked: {
                                 WallpaperState.setWallpaper(modelData);
                                 WallpaperState.hidePicker();
-                            }
-                        }
-
-                        SequentialAnimation {
-                            id: hoverScale
-                            NumberAnimation {
-                                target: delegateRoot
-                                property: "tileScale"
-                                to: 1.05
-                                duration: Motion.fast
-                                easing.type: Motion.easeOut
-                            }
-                        }
-                        SequentialAnimation {
-                            id: hoverScaleBack
-                            NumberAnimation {
-                                target: delegateRoot
-                                property: "tileScale"
-                                to: 1
-                                duration: Motion.fast
-                                easing.type: Motion.easeOut
                             }
                         }
                     }
