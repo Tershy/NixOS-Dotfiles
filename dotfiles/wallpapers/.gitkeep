@@ -1,0 +1,4 @@
+# Wallpaper directory
+# Place your wallpaper images here (*.jpg, *.png, *.webp).
+# Symlinked to ~/Pictures/Wallpapers via home/wallpapers.nix so the
+# Quickshell wallpaper picker can scan them without re-downloading.

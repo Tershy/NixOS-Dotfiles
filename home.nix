@@ -8,6 +8,7 @@
     ./home/cursor.nix
     ./home/hyprland.nix
     ./home/quickshell.nix
+    ./home/wallpapers.nix
     ./home/matugen.nix
     ./home/tmux.nix
     ./home/yazi.nix
