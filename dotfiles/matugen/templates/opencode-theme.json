@@ -71,6 +71,15 @@
       "interactive": "{{ colors.secondary.default.hex }}",
       "neutral": "{{ colors.outline.default.hex }}"
     },
-    "categorical": ["accent", "purple", "green", "blue"]
+    "categorical": ["accent", "purple", "green", "blue"],
+    "background": {
+      "base": "{{ colors.background.default.hex }}"
+    },
+    "text": {
+      "base": "{{ colors.on_background.default.hex }}"
+    },
+    "border": {
+      "base": "{{ colors.outline.default.hex }}"
+    }
   }
 }

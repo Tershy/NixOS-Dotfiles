@@ -41,6 +41,7 @@ PanelWindow {
 
             // ── Header ──────────────────────────────────────────
             Column {
+                Layout.fillWidth: true
                 spacing: Math.round(4 * Colors.scale)
 
                 Text {
@@ -56,47 +57,64 @@ PanelWindow {
                     color: Colors.subtext0
                     font.pixelSize: Math.round(11 * Colors.scale)
                     font.family: "Maple Mono NF"
-                    elide: Text.ElideLeft
-                    width: parent.width
+                    elide: Text.ElideRight
                 }
             }
 
-            // ── Scheme selector ─────────────────────────────────
+            // ── Scheme selector (dropdown) ──────────────────────
             RowLayout {
-                Layout.alignment: Qt.AlignHCenter
-                spacing: Math.round(4 * Colors.scale)
+                Layout.fillWidth: true
 
-                Repeater {
-                    model: ["scheme-vibrant", "scheme-tonal-spot"]
+                Text {
+                    text: "Scheme:"
+                    color: Colors.subtext0
+                    font.pixelSize: Math.round(12 * Colors.scale)
+                    font.family: "Maple Mono NF"
+                    Layout.alignment: Qt.AlignLeft
+                }
 
-                    Rectangle {
-                        required property string modelData
+                Item {
+                    Layout.fillWidth: true
+                    Layout.alignment: Qt.AlignHCenter
+                    width: Math.round(160 * Colors.scale)
 
-                        implicitWidth: Math.round(100 * Colors.scale)
-                        implicitHeight: Math.round(28 * Colors.scale)
-                        radius: Math.round(6 * Colors.scale)
-                        color: WallpaperState.schemeType === modelData
-                            ? Colors.primary
-                            : Colors.surface1
-                        border.color: Colors.overlay
-                        border.width: 1
+                    RowLayout {
+                        anchors.fill: parent
+                        spacing: Math.round(4 * Colors.scale)
 
-                        Text {
-                            anchors.centerIn: parent
-                            text: modelData.replace("scheme-", "")
-                            color: WallpaperState.schemeType === modelData
-                                ? Colors.base
-                                : Colors.text
-                            font.pixelSize: Math.round(11 * Colors.scale)
-                            font.family: "Maple Mono NF"
-                            font.weight: 500
-                        }
+                        Repeater {
+                            model: ["scheme-vibrant", "scheme-tonal-spot"]
 
-                        MouseArea {
-                            anchors.fill: parent
-                            hoverEnabled: true
-                            cursorShape: Qt.PointingHandCursor
-                            onClicked: WallpaperState.setSchemeType(modelData)
+                            Rectangle {
+                                required property string modelData
+
+                                implicitWidth: Math.round(70 * Colors.scale)
+                                implicitHeight: Math.round(26 * Colors.scale)
+                                radius: Math.round(6 * Colors.scale)
+                                color: WallpaperState.schemeType === modelData
+                                    ? Colors.primary
+                                    : Colors.surface1
+                                border.color: Colors.overlay
+                                border.width: 1
+
+                                Text {
+                                    anchors.centerIn: parent
+                                    text: modelData.replace("scheme-", "")
+                                    color: WallpaperState.schemeType === modelData
+                                        ? Colors.base
+                                        : Colors.text
+                                    font.pixelSize: Math.round(10 * Colors.scale)
+                                    font.family: "Maple Mono NF"
+                                    font.weight: 500
+                                }
+
+                                MouseArea {
+                                    anchors.fill: parent
+                                    hoverEnabled: true
+                                    cursorShape: Qt.PointingHandCursor
+                                    onClicked: WallpaperState.setSchemeType(modelData)
+                                }
+                            }
                         }
                     }
                 }
@@ -109,8 +127,8 @@ PanelWindow {
                 Layout.fillHeight: true
                 clip: true
 
-                cellWidth: Math.round(140 * Colors.scale)
-                cellHeight: Math.round(100 * Colors.scale)
+                cellWidth: Math.round(150 * Colors.scale)
+                cellHeight: Math.round(110 * Colors.scale)
 
                 model: WallpaperState.wallpapers
 
@@ -118,7 +136,11 @@ PanelWindow {
                     width: grid.cellWidth
                     height: grid.cellHeight
 
+                    // Hover scale
+                    property real hoverScale: 1
+
                     Rectangle {
+                        id: tile
                         anchors.fill: parent
                         anchors.margins: Math.round(6 * Colors.scale)
                         radius: Math.round(8 * Colors.scale)
@@ -131,13 +153,13 @@ PanelWindow {
                         }
 
                         Image {
+                            id: wallpaperImage
                             anchors.fill: parent
                             anchors.margins: Math.round(2 * Colors.scale)
                             source: "file://" + modelData
                             fillMode: Image.PreserveAspectCrop
                             asynchronous: true
-                            sourceSize.width: Math.round(200 * Colors.scale)
-                            sourceSize.height: Math.round(120 * Colors.scale)
+                            cache: false
                         }
 
                         // Selected indicator overlay
@@ -151,58 +173,34 @@ PanelWindow {
                         }
 
                         MouseArea {
+                            id: tileMouse
                             anchors.fill: parent
                             hoverEnabled: true
                             cursorShape: Qt.PointingHandCursor
-                            onEntered: {
-                                if (!pressed)
-                                    scaleAnim.start()
-                            }
-                            onExited: {
-                                if (!pressed)
-                                    scaleAnimBack.start()
-                            }
-                            onPressed: (mouse) => {
-                                pressed = true
-                            }
-                            onReleased: (mouse) => {
-                                pressed = false
+                            onEntered: hoverScaleAnim.start()
+                            onExited: hoverScaleBackAnim.start()
+                            onClicked: {
                                 WallpaperState.setWallpaper(modelData);
                                 WallpaperState.hidePicker();
                             }
-                            property bool pressed: false
                         }
 
                         SequentialAnimation {
-                            id: scaleAnim
+                            id: hoverScaleAnim
                             NumberAnimation {
-                                target: grid
-                                property: "cellWidth"
-                                to: Math.round(150 * Colors.scale)
-                                duration: Motion.fast
-                                easing.type: Motion.easeOut
-                            }
-                            NumberAnimation {
-                                target: grid
-                                property: "cellHeight"
-                                to: Math.round(106 * Colors.scale)
+                                target: tile
+                                property: "scale"
+                                to: 1.05
                                 duration: Motion.fast
                                 easing.type: Motion.easeOut
                             }
                         }
                         SequentialAnimation {
-                            id: scaleAnimBack
+                            id: hoverScaleBackAnim
                             NumberAnimation {
-                                target: grid
-                                property: "cellWidth"
-                                to: Math.round(140 * Colors.scale)
-                                duration: Motion.fast
-                                easing.type: Motion.easeOut
-                            }
-                            NumberAnimation {
-                                target: grid
-                                property: "cellHeight"
-                                to: Math.round(100 * Colors.scale)
+                                target: tile
+                                property: "scale"
+                                to: 1
                                 duration: Motion.fast
                                 easing.type: Motion.easeOut
                             }
