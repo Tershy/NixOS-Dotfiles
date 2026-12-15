@@ -31,7 +31,6 @@ Singleton {
         } else {
             events = [];
         }
-        eventsChanged();
     }
 
     function saveEvents() {
@@ -39,7 +38,6 @@ Singleton {
         file.open(File.WriteOnly | File.Truncate);
         file.write(JSON.stringify(events, null, 2));
         file.close();
-        eventsChanged();
     }
 
     function addEvent(event) {
@@ -113,5 +111,3 @@ Singleton {
         return getEventsForDate(todayStr);
     }
 
-    signal eventsChanged
-}
