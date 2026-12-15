@@ -756,20 +756,19 @@ PanelWindow {
                     font.family: "Maple Mono NF"
                 }
 
-                TextInput {
-                    id: eventTitleInput
-                    Layout.fillWidth: true
-                    implicitHeight: Math.round(28 * Colors.scale)
-                    color: Colors.text
-                    font.pixelSize: Math.round(13 * Colors.scale)
-                    font.family: "Maple Mono NF"
-                    background: Rectangle {
-                        color: Colors.surface1
-                        border.color: Colors.overlay
-                        border.width: 1
-                        radius: Math.round(6 * Colors.scale)
+                Rectangle {
+                    color: Colors.surface1
+                    border.color: Colors.overlay
+                    border.width: 1
+                    radius: Math.round(6 * Colors.scale)
+                    TextInput {
+                        id: eventTitleInput
+                        anchors.fill: parent
+                        anchors.margins: Math.round(6 * Colors.scale)
+                        color: Colors.text
+                        font.pixelSize: Math.round(13 * Colors.scale)
+                        font.family: "Maple Mono NF"
                     }
-                    padding: Math.round(6 * Colors.scale)
                 }
 
                 Text {
@@ -821,21 +820,20 @@ PanelWindow {
                     font.family: "Maple Mono NF"
                 }
 
-                TextInput {
-                    id: eventDateInput
-                    Layout.fillWidth: true
-                    implicitHeight: Math.round(28 * Colors.scale)
-                    color: Colors.text
-                    font.pixelSize: Math.round(13 * Colors.scale)
-                    font.family: "Maple Mono NF"
-                    text: new Date().getFullYear() + "-" + String(new Date().getMonth() + 1).padStart(2, "0") + "-" + String(new Date().getDate()).padStart(2, "0")
-                    background: Rectangle {
-                        color: Colors.surface1
-                        border.color: Colors.overlay
-                        border.width: 1
-                        radius: Math.round(6 * Colors.scale)
+                Rectangle {
+                    color: Colors.surface1
+                    border.color: Colors.overlay
+                    border.width: 1
+                    radius: Math.round(6 * Colors.scale)
+                    TextInput {
+                        id: eventDateInput
+                        anchors.fill: parent
+                        anchors.margins: Math.round(6 * Colors.scale)
+                        color: Colors.text
+                        font.pixelSize: Math.round(13 * Colors.scale)
+                        font.family: "Maple Mono NF"
+                        text: new Date().getFullYear() + "-" + String(new Date().getMonth() + 1).padStart(2, "0") + "-" + String(new Date().getDate()).padStart(2, "0")
                     }
-                    padding: Math.round(6 * Colors.scale)
                 }
 
                 Text {
@@ -845,21 +843,20 @@ PanelWindow {
                     font.family: "Maple Mono NF"
                 }
 
-                TextInput {
-                    id: eventTimeInput
-                    Layout.fillWidth: true
-                    implicitHeight: Math.round(28 * Colors.scale)
-                    color: Colors.text
-                    font.pixelSize: Math.round(13 * Colors.scale)
-                    font.family: "Maple Mono NF"
-                    text: "09:00"
-                    background: Rectangle {
-                        color: Colors.surface1
-                        border.color: Colors.overlay
-                        border.width: 1
-                        radius: Math.round(6 * Colors.scale)
+                Rectangle {
+                    color: Colors.surface1
+                    border.color: Colors.overlay
+                    border.width: 1
+                    radius: Math.round(6 * Colors.scale)
+                    TextInput {
+                        id: eventTimeInput
+                        anchors.fill: parent
+                        anchors.margins: Math.round(6 * Colors.scale)
+                        color: Colors.text
+                        font.pixelSize: Math.round(13 * Colors.scale)
+                        font.family: "Maple Mono NF"
+                        text: "09:00"
                     }
-                    padding: Math.round(6 * Colors.scale)
                 }
 
                 Text {
@@ -869,21 +866,20 @@ PanelWindow {
                     font.family: "Maple Mono NF"
                 }
 
-                TextInput {
-                    id: eventDurationInput
-                    Layout.fillWidth: true
-                    implicitHeight: Math.round(28 * Colors.scale)
-                    color: Colors.text
-                    font.pixelSize: Math.round(13 * Colors.scale)
-                    font.family: "Maple Mono NF"
-                    text: "50"
-                    background: Rectangle {
-                        color: Colors.surface1
-                        border.color: Colors.overlay
-                        border.width: 1
-                        radius: Math.round(6 * Colors.scale)
+                Rectangle {
+                    color: Colors.surface1
+                    border.color: Colors.overlay
+                    border.width: 1
+                    radius: Math.round(6 * Colors.scale)
+                    TextInput {
+                        id: eventDurationInput
+                        anchors.fill: parent
+                        anchors.margins: Math.round(6 * Colors.scale)
+                        color: Colors.text
+                        font.pixelSize: Math.round(13 * Colors.scale)
+                        font.family: "Maple Mono NF"
+                        text: "50"
                     }
-                    padding: Math.round(6 * Colors.scale)
                 }
 
                 Text {
@@ -893,21 +889,20 @@ PanelWindow {
                     font.family: "Maple Mono NF"
                 }
 
-                TextInput {
-                    id: eventNotifyInput
-                    Layout.fillWidth: true
-                    implicitHeight: Math.round(28 * Colors.scale)
-                    color: Colors.text
-                    font.pixelSize: Math.round(13 * Colors.scale)
-                    font.family: "Maple Mono NF"
-                    text: "10"
-                    background: Rectangle {
-                        color: Colors.surface1
-                        border.color: Colors.overlay
-                        border.width: 1
-                        radius: Math.round(6 * Colors.scale)
+                Rectangle {
+                    color: Colors.surface1
+                    border.color: Colors.overlay
+                    border.width: 1
+                    radius: Math.round(6 * Colors.scale)
+                    TextInput {
+                        id: eventNotifyInput
+                        anchors.fill: parent
+                        anchors.margins: Math.round(6 * Colors.scale)
+                        color: Colors.text
+                        font.pixelSize: Math.round(13 * Colors.scale)
+                        font.family: "Maple Mono NF"
+                        text: "10"
                     }
-                    padding: Math.round(6 * Colors.scale)
                 }
 
                 RowLayout {
