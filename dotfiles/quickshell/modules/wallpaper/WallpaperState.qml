@@ -13,16 +13,18 @@ Singleton {
     property string schemeType: "scheme-vibrant"
     property bool pickerVisible: false
 
-    // Persistent scheme type — survives restarts without homerebuild.
-    property var _settings: Settings {
+    // Persistent settings — survive restarts without homerebuild.
+    property var _wallpaperSettings: Settings {
         category: "Wallpaper"
         location: "file://" + Quickshell.statePath("wallpaper.ini")
+        property string currentWallpaperSerialized: ""
         property string schemeTypeSerialized: "scheme-vibrant"
     }
 
     Component.onCompleted: {
         scanWallpapers();
-        schemeType = _settings.schemeTypeSerialized;
+        schemeType = _wallpaperSettings.schemeTypeSerialized;
+        currentWallpaper = _wallpaperSettings.currentWallpaperSerialized;
     }
 
     function togglePicker() {
@@ -44,6 +46,7 @@ Singleton {
 
     function setWallpaper(path) {
         root.currentWallpaper = path;
+        _wallpaperSettings.currentWallpaperSerialized = path;
 
         setWallpaperProcess.command = [
             "awww", "img", path,
@@ -63,7 +66,7 @@ Singleton {
         if (scheme === root.schemeType)
             return;
         root.schemeType = scheme;
-        _settings.schemeTypeSerialized = scheme;
+        _wallpaperSettings.schemeTypeSerialized = scheme;
     }
 
     function scanWallpapers() {
