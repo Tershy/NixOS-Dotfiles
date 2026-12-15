@@ -23,9 +23,11 @@ Agents: read this when starting a task; tick items off (with a one-line note) wh
 
 ## Features
 - [x] Calendar popup when clicking the clock (CalendarPopup.qml wired to clock click in Bar.qml via clicked signal)
-- [ ] Later: dated events (exams, etc.) with notifications. State lives in a runtime JSON file under `Quickshell.statePath`
-- [ ] Later: pomodoro timer
+- [ ] Control Center: calendar (top 50%), pomodoro (bottom-left 25%), Spotify (bottom-right 75%) with in-app event form
+- [ ] Dated events (exams, lectures, meetings) with notifications — state JSON under `Quickshell.statePath`
+- [ ] Pomodoro timer with selectable preset timers
 - [x] Wallpaper picker UI redesign, plus a scheme-type selector (`scheme-vibrant` / `scheme-tonal-spot`) instead of the hardcoded `-t` (preview panel at top, dynamic grid columns, scheme selector buttons, empty/scan-error states)
 - [x] `~/Pictures/Wallpapers` via `mkOutOfStoreSymlink` to the repo checkout (home.file.source copies dotfiles/wallpapers/ to ~/Pictures/Wallpapers; find -L follows the symlink in WallpaperState.qml)
+- [ ] Dynamic theming: add VSCodium as a matugen template target (like kitty, quickshell, hyprland, fish)
 - [ ] Consider merging `nixrebuild` + `homerebuild` into one command — declined, keeping two separate pipelines is fine
 - [ ] Style `hyprlock` to match `sddm-astronaut-theme` (`pixel_sakura`)
