@@ -27,5 +27,5 @@ output_path = "~/.config/matugen/generated/fish-colors.fish"
 
 [templates.opencode]
 input_path = "~/.config/matugen/templates/opencode-theme.json"
-output_path = "~/.config/opencode/themes/wallpaper.json"
+output_path = "~/.config/opencode/themes/tershy-theme.json"
 # No post_hook — OpenCode reads the theme on startup; restart to pick up changes.
