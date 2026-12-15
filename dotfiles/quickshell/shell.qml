@@ -15,7 +15,43 @@ ShellRoot {
     AppLauncher {}
     WallpaperPicker {}
     PopupHost{}
-    ControlCenter {}
+    ControlCenter {
+        id: controlCenter
+    }
+
+    // Existing launcher IPC
+    IpcHandler {
+        target: "launcher"
+
+        function toggle(): void {
+            AppLauncherState.toggle();
+        }
+
+        function show(): void {
+            AppLauncherState.show();
+        }
+
+        function hide(): void {
+            AppLauncherState.hide();
+        }
+    }
+
+    // Control Center IPC
+    IpcHandler {
+        target: "controlCenter"
+
+        function toggle(): void {
+            controlCenter.toggleVisibility();
+        }
+
+        function show(): void {
+            controlCenter.controlCenterVisible = true;
+        }
+
+        function hide(): void {
+            controlCenter.controlCenterVisible = false;
+        }
+    }
 
     // Existing launcher IPC
     IpcHandler {

@@ -48,7 +48,7 @@ PanelWindow {
             Clock {
                 id: clockText
                 anchors.centerIn: parent
-                onClicked: controlCenter.toggleVisibility()
+                onClicked: Quickshell.execDetached(["qs", "ipc", "call", "controlCenter", "toggle"])
             }
         }
 
