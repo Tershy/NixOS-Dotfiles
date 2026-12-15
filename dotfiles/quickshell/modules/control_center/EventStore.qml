@@ -111,3 +111,4 @@ Singleton {
         return getEventsForDate(todayStr);
     }
 
+}
