@@ -5,6 +5,7 @@ import QtQuick.Layouts
 import Quickshell
 import qs.config
 import qs.modules.bar
+import qs.modules.control_center
 import qs.modules.wallpaper
 
 PanelWindow {
@@ -47,7 +48,7 @@ PanelWindow {
             Clock {
                 id: clockText
                 anchors.centerIn: parent
-                onClicked: calendarPopup.shown = !calendarPopup.shown
+                onClicked: controlCenter.toggleVisibility()
             }
         }
 
@@ -94,10 +95,6 @@ PanelWindow {
 
             ScalePopup {
                 id: scalePopup
-            }
-
-            CalendarPopup {
-                id: calendarPopup
             }
         }
     }

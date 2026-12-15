@@ -5,6 +5,7 @@ import qs.modules.frame
 import qs.modules.bar
 import qs.modules.app_launcher
 import qs.modules.wallpaper
+import qs.modules.control_center
 import qs.modules.popup
 
 ShellRoot {
@@ -14,6 +15,7 @@ ShellRoot {
     AppLauncher {}
     WallpaperPicker {}
     PopupHost{}
+    ControlCenter {}
 
     // Existing launcher IPC
     IpcHandler {
