@@ -12,6 +12,7 @@
     ./home/matugen.nix
     ./home/tmux.nix
     ./home/opencode.nix
+    ./home/vscodium.nix
     ./home/yazi.nix
   ];
 

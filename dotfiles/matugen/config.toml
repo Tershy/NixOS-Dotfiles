@@ -24,3 +24,8 @@ post_hook = "hyprctl reload"
 input_path = "~/.config/matugen/templates/fish-colors.fish"
 output_path = "~/.config/matugen/generated/fish-colors.fish"
 # No post_hook — by design, only new shells pick this up (see Stage 2 plan).
+
+[templates.vscodium]
+input_path = "~/.config/matugen/templates/vscodium-colors.json"
+output_path = "~/.config/vscodium/User/colors.json"
+# No post_hook needed — VSCodium reads settings.json on reload/window focus.
