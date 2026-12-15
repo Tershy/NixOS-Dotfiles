@@ -1,43 +1,35 @@
 pragma Singleton
 import Quickshell
-import Quickshell.Io
-import QtQuick
 import QtCore
 
 Singleton {
     id: root
 
     property var events: []
-    property string statePath: Quickshell.statePath("events.json")
+
+    property var _settings: Settings {
+        category: "ControlCenter"
+        location: "file://" + Quickshell.statePath("events.json")
+        property string eventsSerialized: "[]"
+    }
 
     Component.onCompleted: {
         loadEvents();
     }
 
     function loadEvents() {
-        var file = new File(statePath);
-        if (file.exists) {
-            file.open(File.ReadOnly);
-            var text = file.read(0);
-            file.close();
-            try {
-                events = JSON.parse(text);
-                if (!Array.isArray(events))
-                    events = [];
-            } catch (e) {
-                console.warn("[EventStore] failed to parse events.json:", e);
+        try {
+            events = JSON.parse(_settings.eventsSerialized);
+            if (!Array.isArray(events))
                 events = [];
-            }
-        } else {
+        } catch (e) {
+            console.warn("[EventStore] failed to parse events.json:", e);
             events = [];
         }
     }
 
     function saveEvents() {
-        var file = new File(statePath);
-        file.open(File.WriteOnly | File.Truncate);
-        file.write(JSON.stringify(events, null, 2));
-        file.close();
+        _settings.eventsSerialized = JSON.stringify(events);
     }
 
     function addEvent(event) {
@@ -84,7 +76,6 @@ Singleton {
     }
 
     function getEventsForDate(dateStr) {
-        // dateStr is "YYYY-MM-DD"
         return events.filter(function (e) {
             return e.date === dateStr;
         });
@@ -92,7 +83,6 @@ Singleton {
 
     function getUpcomingEvents(limit) {
         var now = new Date();
-        var todayStr = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0") + "-" + String(now.getDate()).padStart(2, "0");
         var upcoming = events.filter(function (e) {
             var evDate = new Date(e.date + "T" + (e.time || "00:00"));
             return evDate >= now;

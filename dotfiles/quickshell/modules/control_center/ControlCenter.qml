@@ -789,7 +789,7 @@ PanelWindow {
                             implicitWidth: Math.round(80 * Colors.scale)
                             implicitHeight: Math.round(26 * Colors.scale)
                             radius: Math.round(6 * Colors.scale)
-                            color: newEventType === modelData ? Colors.primary : Colors.surface1
+                            color: (newEventType === modelData ? Colors.primary : Colors.surface1) ?? Colors.surface1
                             border.color: Colors.overlay
                             border.width: 1
 
@@ -936,7 +936,7 @@ PanelWindow {
                         Layout.fillWidth: true
                         implicitHeight: Math.round(30 * Colors.scale)
                         radius: Math.round(6 * Colors.scale)
-                        color: Colors.primary
+                        color: Colors.primary ?? Colors.surface1
                         border.color: Colors.overlay
                         border.width: 1
 
