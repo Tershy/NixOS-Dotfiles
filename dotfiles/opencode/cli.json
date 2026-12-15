@@ -1,6 +1,10 @@
 {
   "theme": {
-    "name": "tershy-theme",
-    "mode": "dark"
+    "name": "system",
+    "mode": "system"
+  },
+  "animations": true,
+  "session": {
+    "scrollbar": true
   }
 }
