@@ -27,5 +27,5 @@ output_path = "~/.config/matugen/generated/fish-colors.fish"
 
 [templates.vscodium]
 input_path = "~/.config/matugen/templates/vscodium-colors.json"
-output_path = "~/.config/vscodium/User/colors.json"
-# No post_hook needed — VSCodium reads settings.json on reload/window focus.
+output_path = "~/.config/matugen/generated/vscodium-colors.json"
+post_hook = "sh -c 'f=\"$HOME/.config/VSCodium/User/settings.json\"; [ -f \"$f\" ] || echo \"{}\" > \"$f\"; tmp=$(mktemp) && sed -z \"s/,\\([[:space:]]*[]}]\\)/\\1/g\" \"$f\" | jq -s \".[0] * .[1]\" - \"$HOME/.config/matugen/generated/vscodium-colors.json\" > \"$tmp\" && mv \"$tmp\" \"$f\"'"

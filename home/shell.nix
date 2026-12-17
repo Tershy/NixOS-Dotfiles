@@ -20,7 +20,7 @@
     '';
     shellAliases = {
 
-      nixrebuild = "sudo nixos-rebuild switch";
+      nixrebuild = "sudo nixos-rebuild switch --flake /etc/nixos#nixos";
       homerebuild = "home-manager switch -b backup --flake /etc/nixos#tershy";
       dotadd = "cd /etc/nixos && git add -A";
 
@@ -52,8 +52,8 @@
         # Create session running Neovim on the left
         tmux new-session -d -s $session_name -n "code" "nvim"
 
-        # Split 30% pane on the right running agy with Gemini 3.8
-        tmux split-window -h -p 30 -t $session_name "agy --model gemini-3.8"
+        # Split 30% pane on the right running agy
+        tmux split-window -h -p 30 -t $session_name "agy"
 
         # Focus back on Neovim pane
         tmux select-pane -t $session_name:1.1

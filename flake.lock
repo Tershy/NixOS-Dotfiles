@@ -256,11 +256,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1789844363,
-        "narHash": "sha256-fMFZkVkdGcNhGb1RE3ZAu4ASpEz9wxki6SKsVUDezmY=",
+        "lastModified": 1797376129,
+        "narHash": "sha256-1PJQ17uHK6IEo9jytR3qrFo+bX/RlyQ7vXMrjPJsZxU=",
         "owner": "LargeModGames",
         "repo": "spotatui",
-        "rev": "91fd6b36f5b0f6081cf0aebd8e1471f71fcee532",
+        "rev": "81a1caafa5edcb88cf77106d7a1e820dd6de318a",
         "type": "github"
       },
       "original": {

@@ -139,6 +139,6 @@ Item {
         anchors.fill: parent
         cursorShape: Qt.PointingHandCursor
 
-        onClicked: Quickshell.execDetached(["kitty", "-e", "wlctl"])
+        onClicked: Quickshell.execDetached(["kitty", "--listen-on", "unix:/tmp/kitty-{kitty_pid}", "-e", "wlctl"])
     }
 }

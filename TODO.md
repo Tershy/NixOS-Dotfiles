@@ -31,3 +31,28 @@ Agents: read this when starting a task; tick items off (with a one-line note) wh
 - [x] Dynamic theming: add VSCodium as a matugen template target (like kitty, quickshell, hyprland, fish)
 - [ ] Consider merging `nixrebuild` + `homerebuild` into one command — declined, keeping two separate pipelines is fine
 - [ ] Style `hyprlock` to match `sddm-astronaut-theme` (`pixel_sakura`)
+
+## Codebase audit (2026-12-16)
+
+### Bugs & errors
+- [x] Fix VSCodium + matugen integration: rename `xdg.configFile."vscodium"` in `home/vscodium.nix` and `output_path` in `dotfiles/matugen/config.toml` to `VSCodium`, remove invalid `"import": ["colors.json"]` and duplicate `terminal.integrated.cursorStyle` keys in `dotfiles/vscodium/User/settings.json`, and rewrite `dotfiles/matugen/templates/vscodium-colors.json` to use valid matugen tokens (without duplicate keys, comments, or trailing commas) (moved settings to `VSCodium/User/settings.json`, added `matugen-theme` local extension in `~/.vscode-oss/extensions/matugen-theme/`, and rewrote template with valid Material You tokens)
+- [x] Fix trailing space in `dotfiles/yazi/yazi.toml` (`use = "edit "` -> `use = "edit"`) so `.lua` files open in `nvim` (removed trailing space in `yazi.toml`)
+- [x] Fix `Colors.primary` (undefined in `Colors.qml`) in `dotfiles/quickshell/modules/wallpaper/WallpaperPicker.qml` (use `Colors.sky`) (replaced `Colors.primary` with `Colors.sky`)
+- [x] Clear `root.wallpapers` before rescanning in `dotfiles/quickshell/modules/wallpaper/WallpaperState.qml` so deleted/renamed wallpapers don't stay stale (cleared `root.wallpapers` when starting scan)
+- [x] Move `clockPill` click `MouseArea` onto the outer `Rectangle` in `dotfiles/quickshell/modules/bar/Bar.qml` (padding is currently a dead hit area) (added `MouseArea` on `clockPill`)
+- [x] Guard `e.keywords` against undefined/null in `dotfiles/quickshell/modules/app_launcher/AppLauncher.qml` and wrap `JSON.parse` in `try/catch` in `AppLauncherState.qml` (added both guards)
+
+### Minor issues & inconsistencies
+- [x] Add `--flake /etc/nixos#nixos` to `nixrebuild` alias and update stale `agy --model gemini-3.8` in `home/shell.nix` (added `--flake /etc/nixos#nixos` and dropped `--model gemini-3.8`)
+- [ ] Align Hyprland monitor `scale` (`monitors.lua` `1` vs `1.5` in theming rule) and cursor size (`env.lua` `16` vs `24` in `sddm.nix`/`cursor.nix`)
+- [ ] Declare `hermes` in `modules/packages.nix` (bound to `SUPER+H` in `dotfiles/hypr/modules/binds.lua`) or remove the bind
+- [x] Set `font.family: "Maple Mono NF"` in `dotfiles/quickshell/modules/bar/WallpaperButton.qml` (added `font.family: "Maple Mono NF"`)
+- [x] Replace hardcoded animation durations in `Workspaces.qml` and `AppLauncher.qml` with `Motion.*` (migrated both to `Motion.fast` / `Motion.normal` / `Motion.easeOut` / `Motion.easeInOut`)
+- [x] Pass `--listen-on unix:/tmp/kitty-{kitty_pid}` when launching `wlctl` in `dotfiles/quickshell/modules/bar/Network.qml` (added `--listen-on` flag)
+- [x] Move `PowerMenu`, `ScalePopup`, and `CalendarPopup` out of `RowLayout` in `dotfiles/quickshell/modules/bar/Bar.qml` and deduplicate `powerPill` `MouseArea`s (moved popups to `Bar` root; kept `powerPill` + `powerButton` click handlers working)
+
+### Optimizations & cleanups
+- [x] Enable `cache: true` and set `sourceSize` on `Image`s in `dotfiles/quickshell/modules/wallpaper/WallpaperPicker.qml` to avoid full-res decoding on every open/scroll (enabled `cache: true` and added `sourceSize` for preview and grid thumbnails)
+- [ ] Switch `home/wallpapers.nix` to `mkOutOfStoreSymlink` so wallpapers aren't copied into `/nix/store` on every rebuild
+- [ ] Evaluate reducing `blur.passes` in `dotfiles/hypr/modules/decorations.lua` or `ScreenFrame.qml` `MultiEffect`/`layer.samples` if Intel UHD 620 animations stutter
+- [ ] Clean up redundant `custom-sddm-astronaut` in `modules/sddm.nix`, unused `libva-vdpau-driver` in `modules/graphics.nix`, and merge the three `hl.config()` calls in `dotfiles/hypr/modules/layouts.lua` (`layouts.lua` merged; `sddm.nix`/`graphics.nix` pending)

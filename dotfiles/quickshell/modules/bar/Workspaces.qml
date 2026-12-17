@@ -36,14 +36,14 @@ Row {
 
             Behavior on width {
                 NumberAnimation {
-                    duration: 250
-                    easing.type: Easing.OutQuart
+                    duration: Motion.normal
+                    easing.type: Motion.easeOut
                 }
             }
             Behavior on opacity {
                 NumberAnimation {
-                    duration: 200
-                    easing.type: Easing.InOutQuad
+                    duration: Motion.normal
+                    easing.type: Motion.easeInOut
                 }
             }
 
@@ -61,7 +61,7 @@ Row {
 
                 Behavior on color {
                     ColorAnimation {
-                        duration: 150
+                        duration: Motion.fast
                     }
                 }
 

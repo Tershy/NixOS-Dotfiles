@@ -12,6 +12,7 @@ Rectangle {
     Text {
         anchors.centerIn: parent
         text: "󰸉"
+        font.family: "Maple Mono NF"
         font.pixelSize: Math.round(14 * Colors.scale)
         color: Colors.text
     }

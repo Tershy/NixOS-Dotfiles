@@ -70,6 +70,9 @@ Singleton {
     }
 
     function scanWallpapers() {
+        if (scanProcess.running)
+            return;
+        root.wallpapers = [];
         scanProcess.running = true;
     }
 

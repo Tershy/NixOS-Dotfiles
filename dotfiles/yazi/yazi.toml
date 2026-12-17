@@ -20,6 +20,6 @@ prepend_rules = [
     { url = "*.conf", use = "edit" },
     { url = "*.toml", use = "edit" },
     { url = "*.nix", use = "edit" },
-    { url = "*.lua", use = "edit "},
+    { url = "*.lua", use = "edit" },
     { mime = "application/pdf", use = "pdf" },
 ]

@@ -82,14 +82,14 @@ PanelWindow {
                         implicitWidth: Math.round(100 * Colors.scale)
                         implicitHeight: Math.round(26 * Colors.scale)
                         radius: Math.round(6 * Colors.scale)
-                        color: (WallpaperState.schemeType === modelData ? Colors.primary : Colors.surface1) ?? Colors.surface1
+                        color: WallpaperState.schemeType === modelData ? Colors.sky : Colors.surface1
                         border.color: Colors.overlay
                         border.width: 1
 
                         Text {
                             anchors.centerIn: parent
                             text: modelData.replace("scheme-", "")
-                            color: (WallpaperState.schemeType === modelData ? Colors.base : Colors.text) ?? Colors.text
+                            color: WallpaperState.schemeType === modelData ? Colors.base : Colors.text
                             font.pixelSize: Math.round(10 * Colors.scale)
                             font.family: "Maple Mono NF"
                             font.weight: 500
@@ -124,6 +124,7 @@ PanelWindow {
                     source: WallpaperState.currentWallpaper !== ""
                         ? "file://" + WallpaperState.currentWallpaper
                         : ""
+                    sourceSize: Qt.size(Math.round(700 * Colors.scale), Math.round(150 * Colors.scale))
                     fillMode: Image.PreserveAspectCrop
                     asynchronous: true
                 }
@@ -170,9 +171,10 @@ PanelWindow {
                             anchors.fill: parent
                             anchors.margins: Math.round(2 * Colors.scale)
                             source: "file://" + modelData
+                            sourceSize: Qt.size(Math.round(280 * Colors.scale), Math.round(200 * Colors.scale))
                             fillMode: Image.PreserveAspectCrop
                             asynchronous: true
-                            cache: false
+                            cache: true
                         }
 
                         MouseArea {

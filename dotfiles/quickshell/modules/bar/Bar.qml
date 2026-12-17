@@ -45,6 +45,12 @@ PanelWindow {
             border.width: Math.max(1, Math.round(1 * Colors.scale))
             border.color: Qt.alpha(Colors.overlay, 0.45)
 
+            MouseArea {
+                anchors.fill: parent
+                cursorShape: Qt.PointingHandCursor
+                onClicked: Quickshell.execDetached(["qs", "ipc", "call", "controlCenter", "toggle"])
+            }
+
             Clock {
                 id: clockText
                 anchors.centerIn: parent
@@ -87,16 +93,15 @@ PanelWindow {
                     onClicked: powerMenu.shown = !powerMenu.shown
                 }
             }
-
-
-            PowerMenu {
-                id: powerMenu
-            }
-
-            ScalePopup {
-                id: scalePopup
-            }
         }
+    }
+
+    PowerMenu {
+        id: powerMenu
+    }
+
+    ScalePopup {
+        id: scalePopup
     }
 }
 

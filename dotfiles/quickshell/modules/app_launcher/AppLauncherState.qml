@@ -19,7 +19,13 @@ Singleton {
 
 
     Component.onCompleted: {
-        recentIds = JSON.parse(_settings.recentIdsSerialized);
+        try {
+            var parsed = JSON.parse(_settings.recentIdsSerialized);
+            recentIds = Array.isArray(parsed) ? parsed : [];
+        } catch (e) {
+            console.warn("[AppLauncherState] failed to parse recentIds:", e);
+            recentIds = [];
+        }
     }
 
     function toggle() {

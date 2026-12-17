@@ -49,9 +49,11 @@ PanelWindow {
                     return true;
                 if (e.genericName && e.genericName.toLowerCase().indexOf(q) !== -1)
                     return true;
-                for (var i = 0; i < e.keywords.length; i++)
-                    if (e.keywords[i].toLowerCase().indexOf(q) !== -1)
-                        return true;
+                if (e.keywords) {
+                    for (var i = 0; i < e.keywords.length; i++)
+                        if (e.keywords[i].toLowerCase().indexOf(q) !== -1)
+                            return true;
+                }
                 return false;
             }).sort(function (a, b) {
                 return a.name.localeCompare(b.name);
@@ -322,7 +324,7 @@ PanelWindow {
                         color: appRow.sel ? root.accentFill : "transparent"
                         Behavior on color {
                             ColorAnimation {
-                                duration: 100
+                                duration: Motion.fast
                             }
                         }
 
