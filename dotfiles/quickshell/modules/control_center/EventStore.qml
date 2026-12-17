@@ -7,6 +7,7 @@ Singleton {
     id: root
 
     property var events: []
+    property var _notifiedIds: ({})
 
     property var _settings: Settings {
         category: "ControlCenter"
@@ -14,15 +15,18 @@ Singleton {
         property string eventsSerialized: "[]"
     }
 
-    Component.onCompleted: {
-        loadEvents();
+    Component.onCompleted: loadEvents()
+
+    function _sortEvents(list) {
+        return list.slice().sort(function (a, b) {
+            return new Date(a.date + "T" + (a.time || "00:00")) - new Date(b.date + "T" + (b.time || "00:00"));
+        });
     }
 
     function loadEvents() {
         try {
-            events = JSON.parse(_settings.eventsSerialized);
-            if (!Array.isArray(events))
-                events = [];
+            var parsed = JSON.parse(_settings.eventsSerialized);
+            events = Array.isArray(parsed) ? _sortEvents(parsed) : [];
         } catch (e) {
             console.warn("[EventStore] failed to parse events.json:", e);
             events = [];
@@ -36,44 +40,24 @@ Singleton {
     function addEvent(event) {
         if (!event.id)
             event.id = Date.now().toString();
-        if (!event.notifyBefore)
+        if (event.notifyBefore === undefined || event.notifyBefore === null)
             event.notifyBefore = 0;
-        events.push(event);
-        events.sort(function (a, b) {
-            return new Date(a.date + "T" + (a.time || "00:00")) - new Date(b.date + "T" + (b.time || "00:00"));
-        });
+
+        var next = events.slice();
+        next.push(event);
+        events = _sortEvents(next);
         saveEvents();
     }
 
-    function editEvent(id, updated) {
-        for (var i = 0; i < events.length; i++) {
-            if (events[i].id === id) {
-                events[i] = updated;
-                events[i].id = id;
-                events.sort(function (a, b) {
-                    return new Date(a.date + "T" + (a.time || "00:00")) - new Date(b.date + "T" + (b.time || "00:00"));
-                });
-                saveEvents();
-                return true;
-            }
-        }
-        return false;
-    }
-
     function removeEvent(id) {
-        var idx = -1;
-        for (var i = 0; i < events.length; i++) {
-            if (events[i].id === id) {
-                idx = i;
-                break;
-            }
-        }
-        if (idx >= 0) {
-            events.splice(idx, 1);
-            saveEvents();
-            return true;
-        }
-        return false;
+        var next = events.filter(function (e) {
+            return e.id !== id;
+        });
+        if (next.length === events.length)
+            return false;
+        events = next;
+        saveEvents();
+        return true;
     }
 
     function getEventsForDate(dateStr) {
@@ -88,18 +72,49 @@ Singleton {
             var evDate = new Date(e.date + "T" + (e.time || "00:00"));
             return evDate >= now;
         });
-        upcoming.sort(function (a, b) {
-            return new Date(a.date + "T" + (a.time || "00:00")) - new Date(b.date + "T" + (b.time || "00:00"));
-        });
         if (limit !== undefined)
             upcoming = upcoming.slice(0, limit);
         return upcoming;
     }
 
-    function getTodaysEvents() {
-        var now = new Date();
-        var todayStr = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0") + "-" + String(now.getDate()).padStart(2, "0");
-        return getEventsForDate(todayStr);
+    function formatDate(year, monthZeroBased, day) {
+        return year + "-" + String(monthZeroBased + 1).padStart(2, "0") + "-" + String(day).padStart(2, "0");
     }
 
+    function todayString() {
+        var now = new Date();
+        return formatDate(now.getFullYear(), now.getMonth(), now.getDate());
+    }
+
+    // Check every 30s for upcoming event reminders
+    Timer {
+        interval: 30000
+        running: true
+        repeat: true
+        triggeredOnStart: true
+
+        onTriggered: {
+            var nowMs = Date.now();
+            for (var i = 0; i < root.events.length; i++) {
+                var ev = root.events[i];
+                var notifyMin = Number(ev.notifyBefore) || 0;
+                if (notifyMin <= 0 || root._notifiedIds[ev.id])
+                    continue;
+
+                var evMs = new Date(ev.date + "T" + (ev.time || "00:00")).getTime();
+                if (isNaN(evMs))
+                    continue;
+
+                var triggerMs = evMs - notifyMin * 60000;
+                if (nowMs >= triggerMs && nowMs <= evMs + 60000) {
+                    root._notifiedIds[ev.id] = true;
+                    Quickshell.execDetached([
+                        "notify-send",
+                        ev.title || "Upcoming event",
+                        (ev.time || "") + " (" + (ev.type || "event") + ")"
+                    ]);
+                }
+            }
+        }
+    }
 }

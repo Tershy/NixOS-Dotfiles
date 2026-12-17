@@ -9,17 +9,15 @@ import qs.modules.control_center
 import qs.modules.popup
 
 ShellRoot {
-    
     ScreenFrame {}
     Bar {}
     AppLauncher {}
     WallpaperPicker {}
-    PopupHost{}
+    PopupHost {}
     ControlCenter {
         id: controlCenter
     }
 
-    // Existing launcher IPC
     IpcHandler {
         target: "launcher"
 
@@ -36,7 +34,6 @@ ShellRoot {
         }
     }
 
-    // Control Center IPC
     IpcHandler {
         target: "controlCenter"
 
@@ -45,32 +42,14 @@ ShellRoot {
         }
 
         function show(): void {
-            controlCenter.controlCenterVisible = true;
+            controlCenter.show();
         }
 
         function hide(): void {
-            controlCenter.controlCenterVisible = false;
+            controlCenter.hide();
         }
     }
 
-    // Existing launcher IPC
-    IpcHandler {
-        target: "launcher"
-
-        function toggle(): void {
-            AppLauncherState.toggle();
-        }
-
-        function show(): void {
-            AppLauncherState.show();
-        }
-
-        function hide(): void {
-            AppLauncherState.hide();
-        }
-    }
-
-    // NEW: Wallpaper Picker IPC
     IpcHandler {
         target: "WallpaperState"
 
