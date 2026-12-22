@@ -6,6 +6,7 @@ import Quickshell
 import qs.config
 import qs.modules.bar
 import qs.modules.control_center
+import qs.modules.pomodoro
 import qs.modules.wallpaper
 
 PanelWindow {
@@ -32,6 +33,7 @@ PanelWindow {
 
             Workspaces {}
             WallpaperButton {}
+            PomodoroButton {}
         }
         //CENTER 
 
@@ -103,5 +105,7 @@ PanelWindow {
     ScalePopup {
         id: scalePopup
     }
+
+    PomodoroPopup {}
 }
 

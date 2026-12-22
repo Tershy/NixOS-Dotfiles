@@ -25,7 +25,7 @@ Agents: read this when starting a task; tick items off (with a one-line note) wh
 - [x] Calendar popup when clicking the clock (CalendarPopup.qml wired to clock click in Bar.qml via clicked signal)
 - [ ] Control Center: calendar + events implemented (`ControlCenter.qml`); Pomodoro (`bottom-left`) and Spotify (`bottom-right`) still pending
 - [x] Dated events (exams, lectures, meetings) with notifications — state JSON under `Quickshell.statePath` (implemented in `EventStore.qml` + `ControlCenter.qml` with `notify-send` reminders)
-- [ ] Pomodoro timer with selectable preset timers
+- [x] Pomodoro timer with selectable preset timers (added `PomodoroState.qml`, `PomodoroPopup.qml`, and `PomodoroButton.qml` next to `WallpaperButton` with presets + custom minutes)
 - [x] Wallpaper picker UI redesign, plus a scheme-type selector (`scheme-vibrant` / `scheme-tonal-spot`) instead of the hardcoded `-t` (preview panel at top, dynamic grid columns, scheme selector buttons, empty/scan-error states)
 - [x] `~/Pictures/Wallpapers` via `mkOutOfStoreSymlink` to the repo checkout (home.file.source copies dotfiles/wallpapers/ to ~/Pictures/Wallpapers; find -L follows the symlink in WallpaperState.qml)
 - [x] Dynamic theming: add VSCodium as a matugen template target (like kitty, quickshell, hyprland, fish)

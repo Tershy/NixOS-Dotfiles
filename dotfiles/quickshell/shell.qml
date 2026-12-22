@@ -6,6 +6,7 @@ import qs.modules.bar
 import qs.modules.app_launcher
 import qs.modules.wallpaper
 import qs.modules.control_center
+import qs.modules.pomodoro
 import qs.modules.popup
 
 ShellRoot {
@@ -63,6 +64,26 @@ ShellRoot {
 
         function hidePicker(): void {
             WallpaperState.hidePicker();
+        }
+    }
+
+    IpcHandler {
+        target: "pomodoro"
+
+        function toggle(): void {
+            PomodoroState.togglePopup();
+        }
+
+        function start(): void {
+            PomodoroState.start();
+        }
+
+        function pause(): void {
+            PomodoroState.pause();
+        }
+
+        function reset(): void {
+            PomodoroState.reset();
         }
     }
 }
