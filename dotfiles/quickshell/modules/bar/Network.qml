@@ -138,7 +138,14 @@ Item {
     MouseArea {
         anchors.fill: parent
         cursorShape: Qt.PointingHandCursor
+        acceptedButtons: Qt.LeftButton | Qt.RightButton
 
-        onClicked: Quickshell.execDetached(["kitty", "--listen-on", "unix:/tmp/kitty-{kitty_pid}", "-e", "wlctl"])
+        onClicked: mouse => {
+            if (mouse.button === Qt.LeftButton) {
+                Quickshell.execDetached(["kitty", "--listen-on", "unix:/tmp/kitty-{kitty_pid}", "-e", "wlctl"]);
+            } else if (mouse.button === Qt.RightButton) {
+                Quickshell.execDetached(["kitty", "--listen-on", "unix:/tmp/kitty-{kitty_pid}", "-e", "blip"]);
+            }
+        }
     }
 }
