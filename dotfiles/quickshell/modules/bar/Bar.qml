@@ -33,6 +33,9 @@ PanelWindow {
 
             Workspaces {}
             WallpaperButton {}
+            ScaleButton {
+              onClicked: scalePopup.shown = !scalePopup.shown
+            }
             PomodoroButton {}
         }
         //CENTER 
@@ -67,11 +70,9 @@ PanelWindow {
             spacing: Math.round(10 * Colors.scale)
 
             Network {}
+            Bluetooth {}
             Volume {}
             Battery {}
-            ScaleButton {
-                onClicked: scalePopup.shown = !scalePopup.shown
-            }
             SystemTray {}
 
             Rectangle {

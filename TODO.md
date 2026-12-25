@@ -32,6 +32,7 @@ Agents: read this when starting a task; tick items off (with a one-line note) wh
 - [ ] Consider merging `nixrebuild` + `homerebuild` into one command — declined, keeping two separate pipelines is fine
 - [ ] Style `hyprlock` to match `sddm-astronaut-theme` (`pixel_sakura`)
 - [ ] Google Calendar integration in Control Center (read-only `.ics` feed or two-way sync via `gcalcli` / `vdirsyncer` + `khal`)
+- [ ] Merge Wi-Fi (`Network.qml`) and Bluetooth (`Bluetooth.qml`) bar modules into one command-center-style module combining everything currently in both, opening on hover (if possible) or on click
 
 ## Codebase audit (2026-12-16)
 
