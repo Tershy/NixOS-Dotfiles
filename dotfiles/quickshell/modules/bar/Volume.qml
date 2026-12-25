@@ -78,7 +78,7 @@ Item {
 
        onClicked: mouse => {
            if (mouse.button === Qt.LeftButton) {
-               Quickshell.execDetached(["pavucontrol"]);
+               Quickshell.execDetached(["kitty","wiremix"]);
            } else if (mouse.button === Qt.RightButton) {
                Quickshell.execDetached(["wpctl", "set-mute", "@DEFAULT_AUDIO_SINK@", "toggle"]);
            }
